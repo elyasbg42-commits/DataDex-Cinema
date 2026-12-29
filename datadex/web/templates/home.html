@@ -1,0 +1,11 @@
+{{define "content"}}
+<section class="hero">
+  <h1>Trouvez votre prochain film</h1>
+  <p>Explorez les films populaires et les mieux notés, filtrez par genre, année et note, puis gardez vos coups de cœur.</p>
+  <a class="button" href="/films">Voir la collection</a>
+</section>
+<h2>En salle en ce moment</h2>
+<div class="grid">
+  {{range .Data}}{{template "card" .}}{{else}}<p>Aucun film à afficher.</p>{{end}}
+</div>
+{{end}}

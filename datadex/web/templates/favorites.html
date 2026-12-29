@@ -1,0 +1,16 @@
+{{define "content"}}
+<h1>Mes favoris</h1>
+<p class="count">Liste commune à tous les visiteurs du site.</p>
+<div class="grid">
+  {{range .Data}}
+  <div class="favorite">
+    {{template "card" .}}
+    <form method="post" action="/favoris/{{.ID}}/supprimer">
+      <button type="submit" class="secondary">Retirer</button>
+    </form>
+  </div>
+  {{else}}
+  <p class="empty">Aucun favori pour l'instant. <a href="/films">Parcourir les films</a></p>
+  {{end}}
+</div>
+{{end}}

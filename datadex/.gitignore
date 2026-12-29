@@ -1,0 +1,10 @@
+# Secrets
+.env
+
+# Exécutables
+datadex
+*.exe
+
+# Données locales
+data/favoris.json
+data/*.tmp

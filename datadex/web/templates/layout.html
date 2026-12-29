@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · DataDex Cinéma</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/">Data<span>Dex</span> Cinéma</a>
+    <nav>
+      <a href="/" {{if eq .Nav "home"}}aria-current="page"{{end}}>Accueil</a>
+      <a href="/films" {{if eq .Nav "films"}}aria-current="page"{{end}}>Films</a>
+      <a href="/recherche" {{if eq .Nav "search"}}aria-current="page"{{end}}>Recherche</a>
+      <a href="/favoris" {{if eq .Nav "favorites"}}aria-current="page"{{end}}>Favoris</a>
+      <a href="/a-propos" {{if eq .Nav "about"}}aria-current="page"{{end}}>À propos</a>
+    </nav>
+    <form class="quick-search" action="/recherche" method="get" role="search">
+      <input type="search" name="q" value="{{.Query}}" maxlength="100" placeholder="Titre ou synopsis" aria-label="Rechercher un film">
+      <button type="submit">Chercher</button>
+    </form>
+  </header>
+  <main>
+    {{template "content" .}}
+  </main>
+  <footer>
+    <p>DataDex Cinéma, projet Ynov. Données et affiches fournies par TMDB.</p>
+    <p lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </footer>
+</body>
+</html>

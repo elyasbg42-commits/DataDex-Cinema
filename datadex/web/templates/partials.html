@@ -1,0 +1,7 @@
+{{define "card"}}
+<a class="card" href="/films/{{.ID}}">
+  {{if .PosterPath}}<img src="{{poster .PosterPath}}" alt="" loading="lazy">{{else}}<div class="no-poster">Pas d'affiche</div>{{end}}
+  <h3>{{.Title}}</h3>
+  <p><span>{{if .Year}}{{.Year}}{{else}}Date inconnue{{end}}</span><span class="rating">★ {{note .VoteAverage}}</span></p>
+</a>
+{{end}}

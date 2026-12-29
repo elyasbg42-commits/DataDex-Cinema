@@ -1,0 +1,35 @@
+{{define "content"}}
+{{with .Data}}
+<article class="detail">
+  {{if .Film.PosterPath}}<img src="{{poster .Film.PosterPath}}" alt="Affiche de {{.Film.Title}}">{{else}}<div class="no-poster">Pas d'affiche</div>{{end}}
+  <div>
+    <h1>{{.Film.Title}}</h1>
+    {{if .Film.Tagline}}<p class="tagline">{{.Film.Tagline}}</p>{{end}}
+    <p class="meta">
+      <span class="rating">★ {{note .Film.VoteAverage}}</span>
+      {{if .Film.Year}}<span>{{.Film.Year}}</span>{{end}}
+      {{if .Film.Runtime}}<span>{{.Film.Runtime}} min</span>{{end}}
+    </p>
+    <ul class="tags">{{range .Film.Genres}}<li><a href="/films?genre={{.ID}}">{{.Name}}</a></li>{{end}}</ul>
+
+    {{if .IsFavorite}}
+    <form method="post" action="/favoris/{{.Film.ID}}/supprimer">
+      <input type="hidden" name="retour" value="/films/{{.Film.ID}}">
+      <button type="submit" class="secondary">Retirer des favoris</button>
+    </form>
+    {{else}}
+    <form method="post" action="/favoris">
+      <input type="hidden" name="id" value="{{.Film.ID}}">
+      <input type="hidden" name="retour" value="/films/{{.Film.ID}}">
+      <button type="submit">Ajouter aux favoris</button>
+    </form>
+    {{end}}
+
+    <h2>Synopsis</h2>
+    <p>{{or .Film.Overview "Aucun synopsis disponible en français."}}</p>
+    {{if .Directors}}<h2>Réalisation</h2><p>{{range $i, $n := .Directors}}{{if $i}}, {{end}}{{$n}}{{end}}</p>{{end}}
+    {{if .Cast}}<h2>Distribution</h2><ul>{{range .Cast}}<li>{{.}}</li>{{end}}</ul>{{end}}
+  </div>
+</article>
+{{end}}
+{{end}}

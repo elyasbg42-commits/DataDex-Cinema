@@ -1,0 +1,48 @@
+{{define "content"}}
+{{with .Data}}
+<h1>{{.Heading}}</h1>
+<form class="filters" action="{{.Action}}" method="get">
+  <label class="wide">Titre ou synopsis
+    <input type="search" name="q" value="{{.Params.Query}}" maxlength="100">
+  </label>
+  <label>Genre
+    <select name="genre">
+      <option value="">Tous</option>
+      {{range .Genres}}<option value="{{.ID}}" {{if eq .ID $.Data.Params.Filters.Genre}}selected{{end}}>{{.Name}}</option>{{end}}
+    </select>
+  </label>
+  <label>Année min.
+    <input type="number" name="annee_min" min="1880" max="2100" value="{{with .Params.Filters.YearMin}}{{.}}{{end}}">
+  </label>
+  <label>Année max.
+    <input type="number" name="annee_max" min="1880" max="2100" value="{{with .Params.Filters.YearMax}}{{.}}{{end}}">
+  </label>
+  <label>Note minimale
+    <select name="note">
+      <option value="">Toutes</option>
+      {{range .Ratings}}<option value="{{.}}" {{if eq (printf "%d" .) (printf "%.0f" $.Data.Params.Filters.MinRating)}}selected{{end}}>{{.}} et plus</option>{{end}}
+    </select>
+  </label>
+  <label>Par page
+    <select name="par_page">
+      {{range .Sizes}}<option value="{{.}}" {{if eq . $.Data.Params.PerPage}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+  </label>
+  <div class="actions">
+    <button type="submit">Appliquer</button>
+    <a href="{{.Action}}">Réinitialiser</a>
+  </div>
+</form>
+
+<p class="count">{{.Result.Total}} film(s) trouvé(s)</p>
+<div class="grid">
+  {{range .Result.Items}}{{template "card" .}}{{else}}<p class="empty">Aucun résultat. Essayez un autre mot ou retirez un filtre.</p>{{end}}
+</div>
+
+<nav class="pagination" aria-label="Pagination">
+  {{if .PrevURL}}<a class="button" href="{{.PrevURL}}">← Précédent</a>{{end}}
+  <span>Page {{.Result.Number}} sur {{.Result.TotalPages}}</span>
+  {{if .NextURL}}<a class="button" href="{{.NextURL}}">Suivant →</a>{{end}}
+</nav>
+{{end}}
+{{end}}
